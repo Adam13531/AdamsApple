@@ -155,6 +155,18 @@ matches:
     replace: "3838630"
     word: true
     propagate_case: false
+  - trigger: "siabtappidrelease"
+    replace: "5071880"
+    word: true
+    propagate_case: false
+  - trigger: "siabtappiddemo"
+    replace: "5376980"
+    word: true
+    propagate_case: false
+  - trigger: "siabtappidplaytest"
+    replace: "5376700"
+    word: true
+    propagate_case: false
   - trigger: "'jb"
     replace: "JetBrains"
     word: true

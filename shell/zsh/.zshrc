@@ -737,6 +737,11 @@ function startJumpTime() {
  $GODOT4 --path /Volumes/inland/code/JumpRoyale/JumpRoyale
 }
 
+function startSpreadshoots() {
+ changeOBSScene "Spreadshoots" --mute "Mic/Aux"
+ "$GODOT4" --path /Volumes/inland/code/Godot/Spreadshoots --fullscreen
+}
+
 function changeOBSScene() {
     local sceneName=$1
     if [[ "$sceneName" == "" ]]; then
