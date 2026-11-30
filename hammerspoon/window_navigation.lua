@@ -20,6 +20,8 @@ local mappings = {
   { {"alt"}, "O", "com.obsproject.obs-studio"}
 }
 
+local numberHotkeys = {}
+
 for _, mapping in ipairs(mappings) do
   local mods=mapping[1]
   local key=mapping[2]
@@ -27,9 +29,12 @@ for _, mapping in ipairs(mappings) do
 
   print(string.format("Mapping %s+%s → %s", hs.inspect(mods), key, bundleId))
 
-  hs.hotkey.bind(mods, key, function()
+  local hotkey = hs.hotkey.bind(mods, key, function()
     activateApp(bundleId)
   end)
+  if key:match("^%d$") and hotkey then
+    table.insert(numberHotkeys, hotkey)
+  end
 end
 
 function activateApp(bundleId)
@@ -117,3 +122,9 @@ local subscriptions={
 
 windowFilter = hs.window.filter.new(nil, "my-log")
 windowFilter:subscribe(subscriptions)
+
+-- Keep the watcher alive and leave the hotkey callbacks free of app lookups.
+numberHotkeyFocusGuard = dofile("./number_hotkey_focus_guard.lua")(numberHotkeys, function(app)
+  return app:bundleID() == "com.blizzard.worldofwarcraft"
+    and app:path() == "/Applications/World of Warcraft/_forever_/World of Warcraft.app"
+end)
